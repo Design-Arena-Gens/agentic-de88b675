@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface-900: #050414;
+  --surface-800: #0c0723;
+  --surface-700: #150c35;
+  --glow-cyan: #30f6ff;
+  --glow-magenta: #d764ff;
+  --glow-purple: #5d4bff;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-background: var(--surface-900);
+  --color-foreground: #f5f5ff;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 120% at 10% 10%, rgba(93, 75, 255, 0.18), transparent 60%),
+    radial-gradient(90% 130% at 85% 20%, rgba(48, 246, 255, 0.16), transparent 70%),
+    radial-gradient(90% 130% at 30% 85%, rgba(215, 100, 255, 0.18), transparent 70%),
+    var(--surface-900);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-5%, -2%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-5%, -2%, 0) rotate(0deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility animate-aurora {
+  animation: aurora 18s ease-in-out infinite;
+}
+
+@utility animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 5s ease-in-out infinite;
+}
